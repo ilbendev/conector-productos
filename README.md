@@ -14,13 +14,12 @@ Plugin que sincroniza productos, precios y stock desde un CSV o una API. Es una 
 Requisitos: Docker Desktop abierto y Node.js.
 
 ```bash
-npm install
 npm start
 ```
 
-La primera vez tarda varios minutos. La tienda queda en http://localhost:8888 y el panel en http://localhost:8888/wp-admin, con el usuario y la contraseña por defecto de `wp-env`.
+La primera vez tarda varios minutos. La tienda queda en http://localhost:8888 y el panel en http://localhost:8888/wp-admin, con usuario `admin` y contraseña `admin`. Solo es accesible desde tu PC. Para cambiar el puerto o el acceso, copia `.env.example` a `.env` antes del primer arranque.
 
-Para pararla: `npm stop`.
+Para pararla: `npm stop`. Para borrarla con todos sus datos: `docker compose down -v`.
 
 ## Demo
 
@@ -30,8 +29,6 @@ Para pararla: `npm stop`.
 4. Guarda como dirección de la API `http://wordpress/wp-content/api-demo/productos.json`.
 5. Cambia un precio en `dev/api/productos.json` y pulsa **Sincronizar** sin elegir fichero. Solo se actualiza ese producto.
 6. Elige una frecuencia en **Automática** y guarda. WordPress lanza la tarea cuando alguien visita la web, así que el horario es aproximado.
-
-La tienda nueva está en modo «coming soon»: para ver los productos hay que haber entrado en el panel.
 
 La dirección de la API usa `wordpress` y no `localhost` porque la petición sale desde dentro de Docker.
 
@@ -71,4 +68,5 @@ npm run test:tienda
 ## Estructura
 
 - `conector-productos/`: el plugin, con sus pruebas y el CSV de ejemplo.
-- `dev/`: API de ejemplo y ajustes solo para la tienda local.
+- `dev/`: API de ejemplo, preparación de la tienda y ajustes solo locales.
+- `docker-compose.yml`: WordPress vive en un volumen de Docker; de tu disco solo se montan el plugin y `dev/`.

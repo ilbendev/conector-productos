@@ -1,4 +1,2 @@
-node_modules/
-.wp-env.override.json
+.env
 *.log
-dev/usuario-prueba.txt

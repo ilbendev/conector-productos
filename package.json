@@ -3,13 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "start": "wp-env start",
-    "stop": "wp-env stop",
-    "test": "wp-env run cli --env-cwd=wp-content/plugins/conector-productos phpunit --do-not-cache-result tests",
-    "test:tienda": "wp-env run cli wp eval-file wp-content/plugins/conector-productos/tests/integracion.php",
-    "wp": "wp-env run cli wp"
-  },
-  "devDependencies": {
-    "@wordpress/env": "^12.4.1"
+    "start": "docker compose up -d --wait db wordpress && docker compose run --rm setup",
+    "stop": "docker compose stop",
+    "wp": "docker compose run --rm cli",
+    "test": "docker compose run --rm --build tests",
+    "test:tienda": "docker compose run --rm cli eval-file wp-content/plugins/conector-productos/tests/integracion.php"
   }
 }
