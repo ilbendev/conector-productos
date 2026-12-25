@@ -1,0 +1,8 @@
+[
+  { "sku": "DEMO-001", "name": "Taza de cerámica 350 ml", "price": 8.50, "stock": 40 },
+  { "sku": "DEMO-002", "name": "Cuaderno A5 de puntos", "price": 6.95, "stock": 120 },
+  { "sku": "DEMO-003", "name": "Botella de acero 750 ml", "price": 17.90, "stock": 25 },
+  { "sku": "DEMO-004", "name": "Mochila urbana 18 L", "price": 39.00, "stock": 12 },
+  { "sku": "DEMO-005", "name": "Lámpara de escritorio LED", "price": 24.99, "stock": 0 },
+  { "sku": "DEMO-006", "name": "Set de bolígrafos, 4 colores", "price": 4.20, "stock": 300 }
+]
